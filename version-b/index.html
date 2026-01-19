@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>איגרוף תאילנדי עם נתנאל | Natanel Muay Thai</title>
+    
+    <!-- Google Fonts: Heebo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#0F0F0F', // Deep Charcoal/Carbon
+                        surface: '#1E1E1E',    // Slightly lighter for cards
+                        primary: '#FF3B30',    // Neon Red
+                        secondary: '#5AC8FA',  // Icy Blue
+                        gold: '#FFD700',       // Gold
+                        text: {
+                            main: '#FFFFFF',
+                            muted: '#D1D5DB',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Heebo', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'neon-red': '0 0 15px rgba(255, 59, 48, 0.4)',
+                        'neon-blue': '0 0 15px rgba(90, 200, 250, 0.4)',
+                        'glow': '0 0 20px rgba(255, 215, 0, 0.3)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            }
+            .clip-path-slant {
+                clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+            }
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F0F0F;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF3B30;
+        }
+
+        /* Accordion Transition */
+        .accordion-content {
+            transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+        }
+        .accordion-content.active {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-text-main font-sans antialiased pb-20 md:pb-0 selection:bg-primary selection:text-white">
+
+    <!-- A. Sticky Mobile CTA (Mobile Only) -->
+    <div class="fixed bottom-0 left-0 w-full z-50 bg-surface/95 backdrop-blur-md border-t border-primary p-4 md:hidden shadow-[0_-5px_20px_rgba(0,0,0,0.5)]">
+        <a href="https://wa.me/972500000000?text=היי%20נתנאל,%20אשמח%20לשמוע%20פרטים%20על%20אימון%20ניסיון%20חינם" target="_blank" class="flex items-center justify-center w-full bg-gold text-black font-bold py-3 px-6 rounded-lg shadow-glow hover:bg-yellow-400 transition-colors uppercase tracking-wide">
+            <i class="fab fa-whatsapp text-xl ml-2"></i>
+            תיאום אימון חינם
+        </a>
+    </div>
+
+    <!-- B. Hero Section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image/Video Placeholder -->
+        <div class="absolute inset-0 z-0">
+            <!-- Using one of the provided photos as a background placeholder -->
+            <img src="photo/photo_2026-01-19_22-23-26.jpg" alt="Muay Thai Training" class="w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-background"></div>
+        </div>
+
+        <div class="relative z-10 container mx-auto px-4 text-center">
+            <h1 class="text-5xl md:text-7xl font-black mb-4 leading-tight text-shadow tracking-tight">
+                להפוך לגרסה <span class="text-primary">הכי חזקה</span> של עצמך.
+            </h1>
+            <h2 class="text-xl md:text-2xl text-text-muted mb-10 font-light max-w-2xl mx-auto">
+                איגרוף תאילנדי עם נתנאל | בניית ביטחון, כושר קרבי ומנטליות של לוחם.
+            </h2>
+            
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center w-full max-w-md mx-auto md:max-w-none">
+                <!-- Button 1: Beginner -->
+                <a href="#about" class="w-full md:w-auto bg-gold text-black font-bold py-4 px-10 rounded-full hover:bg-yellow-400 transition-all transform hover:scale-105 shadow-glow flex items-center justify-center">
+                    אני רוצה להתחיל
+                    <i class="fas fa-arrow-left mr-2"></i>
+                </a>
+                
+                <!-- Button 2: Fighter -->
+                <a href="#services" class="w-full md:w-auto border-2 border-white text-white font-bold py-4 px-10 rounded-full hover:bg-white hover:text-black transition-all transform hover:scale-105 flex items-center justify-center backdrop-blur-sm">
+                    אני לוחם מנוסה
+                    <i class="fas fa-fist-raised mr-2"></i>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce hidden md:block text-text-muted">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </header>
+
+    <!-- C. Social Proof -->
+    <section class="bg-surface py-6 border-b border-white/5">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 text-center">
+                <div class="flex items-center gap-1 text-gold text-xl">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="text-lg font-medium text-text-muted">
+                    <span class="font-bold text-white">5 Stars on Google</span>
+                    <span class="mx-2 hidden md:inline">|</span>
+                    <br class="md:hidden">
+                    המאמן המוביל בהרצליה
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- D. About The Coach -->
+    <section id="about" class="py-20 overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <!-- Image -->
+                <div class="relative group">
+                    <div class="absolute -inset-2 bg-gradient-to-r from-primary to-secondary rounded-lg blur opacity-25 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
+                    <div class="relative overflow-hidden rounded-lg grayscale hover:grayscale-0 transition-all duration-500">
+                        <img src="photo/photo_2026-01-19_22-23-43.jpg" alt="Coach Natanel" class="w-full h-auto object-cover shadow-2xl transform group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                </div>
+                
+                <!-- Content -->
+                <div class="space-y-6">
+                    <h4 class="text-secondary font-bold tracking-wider uppercase text-sm">המאמן שלך בזירה</h4>
+                    <h3 class="text-4xl font-bold">נעים להכיר, נתנאל.</h3>
+                    <div class="w-20 h-1 bg-primary"></div>
+                    
+                    <div class="space-y-4 text-text-muted text-lg leading-relaxed">
+                        <p>
+                            9 שנות ניסיון, מתוכן 6 שנים כמתחרה פעיל באליפויות בארץ ובתאילנד.
+                        </p>
+                        <p>
+                            מדריך מוסמך (המכללה הישראלית לספורט).
+                        </p>
+                        <p class="text-white font-medium border-r-4 border-gold pr-4">
+                            "הגישה שלי: אני מאמין שאיגרוף הוא כלי חינוכי. אנחנו בונים כאן לא רק גוף חזק ויכולת הגנה עצמית, אלא גם משמעת, כבוד וביטחון שעוזרים בכל תחום בחיים."
+                        </p>
+                    </div>
+
+                    <div class="pt-4">
+                        <div class="inline-flex items-center gap-4 text-sm font-bold text-text-muted bg-surface px-4 py-2 rounded-lg border border-white/10">
+                            <i class="fas fa-certificate text-gold"></i>
+                            למד אצל טובי המאמנים בתאילנד
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- E. Services & Pricing -->
+    <section id="services" class="py-20 bg-surface/50 relative">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="text-center mb-16">
+                <h3 class="text-4xl font-bold mb-4">מסלולי אימון</h3>
+                <p class="text-text-muted">בחר את הדרך שלך לניצחון</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Card 1: VIP -->
+                <div class="group bg-surface border border-white/10 rounded-2xl p-8 hover:border-primary hover:shadow-neon-red transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-primary transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+                    
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h4 class="text-2xl font-bold text-white mb-2">אימון אישי (1 על 1)</h4>
+                            <span class="inline-block bg-primary/20 text-primary text-xs px-2 py-1 rounded">VIP Premium</span>
+                        </div>
+                        <i class="fas fa-crown text-3xl text-gold"></i>
+                    </div>
+                    
+                    <div class="text-4xl font-black text-white mb-6">
+                        175 ₪ <span class="text-lg text-text-muted font-normal">/ לאימון (50 דק')</span>
+                    </div>
+
+                    <ul class="space-y-4 mb-8 text-text-muted">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-primary"></i>
+                            יחס אישי צמוד ומקצועי.
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-primary"></i>
+                            בניית תוכנית מותאמת אישית.
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-primary"></i>
+                            מיקוד מלא בטכניקה.
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-map-marker-alt text-primary"></i>
+                            מיקום: בחוץ (הרצליה) או בבית הלקוח*.
+                        </li>
+                    </ul>
+
+                    <a href="https://wa.me/972500000000?text=אני%20רוצה%20לתאם%20אימון%20אישי" class="block w-full text-center bg-transparent border border-primary text-primary font-bold py-3 rounded-lg hover:bg-primary hover:text-white transition-colors">
+                        אני רוצה להתחיל
+                    </a>
+                    
+                    <p class="mt-4 text-xs text-text-muted text-center">* הגעה לבית הלקוח בתוספת 45 ₪ (באזור המרכז)</p>
+                </div>
+
+                <!-- Card 2: Group -->
+                <div class="group bg-surface border border-white/10 rounded-2xl p-8 hover:border-secondary hover:shadow-neon-blue transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-secondary transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+                    
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h4 class="text-2xl font-bold text-white mb-2">אימון קבוצתי</h4>
+                            <span class="inline-block bg-secondary/20 text-secondary text-xs px-2 py-1 rounded">הקהילה שלנו</span>
+                        </div>
+                        <i class="fas fa-users text-3xl text-secondary"></i>
+                    </div>
+                    
+                    <div class="text-4xl font-black text-white mb-6">
+                        300 ₪ <span class="text-lg text-text-muted font-normal">/ לחודש</span>
+                    </div>
+
+                    <ul class="space-y-4 mb-8 text-text-muted">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-secondary"></i>
+                            פעמיים בשבוע.
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-secondary"></i>
+                            אווירה קבוצתית מרימה.
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-secondary"></i>
+                            שיפור כושר גופני וטכניקה.
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-fire text-secondary"></i>
+                            אימונים באנרגיה גבוהה.
+                        </li>
+                    </ul>
+
+                    <a href="https://wa.me/972500000000?text=אני%20רוצה%20להצטרף%20לקבוצה" class="block w-full text-center bg-transparent border border-secondary text-secondary font-bold py-3 rounded-lg hover:bg-secondary hover:text-white transition-colors">
+                        שריינו לי מקום
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- F. Why Choose Us -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Item 1 -->
+                <div class="text-center p-6 rounded-2xl hover:bg-surface/50 transition-colors duration-300">
+                    <div class="w-20 h-20 mx-auto bg-surface rounded-full flex items-center justify-center mb-6 shadow-neon-red border border-primary/20">
+                        <i class="fas fa-shield-alt text-3xl text-primary"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">ביטחון עצמי לפני הכל</h4>
+                    <p class="text-text-muted">חיזוק תחושת המסוגלות והיכולת להגן על עצמך בכל מצב.</p>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="text-center p-6 rounded-2xl hover:bg-surface/50 transition-colors duration-300">
+                    <div class="w-20 h-20 mx-auto bg-surface rounded-full flex items-center justify-center mb-6 shadow-glow border border-gold/20">
+                        <i class="fas fa-bullseye text-3xl text-gold"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">מקצועיות ללא פשרות</h4>
+                    <p class="text-text-muted">ללמוד מלוחם פעיל שחי ונושם את הזירה יום יום.</p>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="text-center p-6 rounded-2xl hover:bg-surface/50 transition-colors duration-300">
+                    <div class="w-20 h-20 mx-auto bg-surface rounded-full flex items-center justify-center mb-6 shadow-neon-blue border border-secondary/20">
+                        <i class="fas fa-bolt text-3xl text-secondary"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">אנרגיות גבוהות</h4>
+                    <p class="text-text-muted">אווירה טובה בגובה העיניים, שגורמת לך לרצות לחזור לאימון הבא.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- G. FAQ -->
+    <section class="py-20 bg-surface">
+        <div class="container mx-auto px-4 max-w-3xl">
+            <h3 class="text-3xl font-bold mb-10 text-center">שאלות נפוצות</h3>
+            
+            <div class="space-y-4">
+                <!-- Q1 -->
+                <div class="border border-white/10 rounded-lg overflow-hidden bg-background/50">
+                    <button class="w-full flex items-center justify-between p-5 text-right font-bold hover:bg-white/5 transition-colors focus:outline-none" onclick="toggleAccordion('q1')">
+                        <span>האם האימון מתאים למי שלא עשה ספורט מעולם?</span>
+                        <i class="fas fa-chevron-down transform transition-transform duration-300" id="icon-q1"></i>
+                    </button>
+                    <div id="q1" class="accordion-content">
+                        <div class="p-5 pt-0 text-text-muted border-t border-white/5">
+                            בהחלט. האימונים מותאמים לכל רמה, החל ממתחילים גמורים ועד למתקדמים. אנחנו בונים את הכושר והטכניקה בהדרגה, בקצב שנכון לך, תוך הקפדה על בטיחות ויסודות נכונים.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="border border-white/10 rounded-lg overflow-hidden bg-background/50">
+                    <button class="w-full flex items-center justify-between p-5 text-right font-bold hover:bg-white/5 transition-colors focus:outline-none" onclick="toggleAccordion('q2')">
+                        <span>האם זה מסוכן או אלים לילדים?</span>
+                        <i class="fas fa-chevron-down transform transition-transform duration-300" id="icon-q2"></i>
+                    </button>
+                    <div id="q2" class="accordion-content">
+                        <div class="p-5 pt-0 text-text-muted border-t border-white/5">
+                            ממש לא. באימונים שלנו הדגש הוא על טכניקה, משמעת וכבוד הדדי. אין קרבות מגע מלא למתחילים או לילדים ללא מיגון מתאים ופיקוח צמוד. המטרה היא לבנות ביטחון, לא אגרסיביות.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="border border-white/10 rounded-lg overflow-hidden bg-background/50">
+                    <button class="w-full flex items-center justify-between p-5 text-right font-bold hover:bg-white/5 transition-colors focus:outline-none" onclick="toggleAccordion('q3')">
+                        <span>מה צריך להביא לאימון הראשון?</span>
+                        <i class="fas fa-chevron-down transform transition-transform duration-300" id="icon-q3"></i>
+                    </button>
+                    <div id="q3" class="accordion-content">
+                        <div class="p-5 pt-0 text-text-muted border-t border-white/5">
+                            רק בגדי ספורט נוחים, בקבוק מים ומגבת קטנה. אם יש לכם כפפות או ציוד אישי אתם מוזמנים להביא, אבל זה לא חובה לאימון הראשון.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- H. Footer -->
+    <footer class="py-12 border-t border-white/10">
+        <div class="container mx-auto px-4 text-center">
+            <h4 class="text-2xl font-bold mb-6">נתנאל | איגרוף תאילנדי</h4>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6 mb-8 text-text-muted">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-map-marker-alt text-primary"></i>
+                    <span>אימוני פארק / חוף הים / בית הלקוח (הרצליה והסביבה)</span>
+                </div>
+                <div class="hidden md:block">|</div>
+                <div class="flex items-center gap-4 text-2xl">
+                    <a href="#" class="hover:text-primary transition-colors"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-primary transition-colors"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="hover:text-green-500 transition-colors"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <p class="text-sm text-gray-600">
+                &copy; 2025 כל הזכויות שמורות לנתנאל איגרוף תאילנדי.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            
+            // Check if it's currently open
+            if (content.style.maxHeight) {
+                // Close it
+                content.style.maxHeight = null;
+                content.classList.remove('active');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                // Open it
+                // First close all others (optional, but good for focus)
+                const allContents = document.querySelectorAll('.accordion-content');
+                const allIcons = document.querySelectorAll('.fa-chevron-down');
+                
+                allContents.forEach(c => {
+                    c.style.maxHeight = null;
+                    c.classList.remove('active');
+                });
+                allIcons.forEach(i => {
+                    i.style.transform = 'rotate(0deg)';
+                });
+
+                // Now open the clicked one
+                content.style.maxHeight = content.scrollHeight + "px";
+                content.classList.add('active');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+    </script>
+</body>
+</html>

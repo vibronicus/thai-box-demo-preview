@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudo Agency | Thai Box Website Concepts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&display=swap');
+        body { font-family: 'Heebo', sans-serif; }
+        .preview-frame {
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .preview-frame:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: #3b82f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <div class="max-w-6xl mx-auto px-4 py-12">
+        <!-- Header -->
+        <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-black text-gray-900 mb-4">קונספט לאתר איגרוף תאילנדי</h1>
+            <p class="text-xl text-gray-500">השוואת אפשרויות עיצוב | נתנאל</p>
+        </div>
+
+        <!-- Grid -->
+        <div class="grid md:grid-cols-2 gap-10">
+            
+            <!-- Option A: Clean / Claude -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="bg-gray-100 text-gray-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">אופציה A</span>
+                    <i class="fas fa-check-circle text-green-500"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 mb-2">Clean & Classic</h2>
+                <p class="text-gray-500 mb-6 h-12">עיצוב נקי, מינימליסטי ופונקציונלי. מתמקד בתוכן ובקריאות גבוהה.</p>
+                
+                <a href="./version-a/index.html" target="_blank" class="block group">
+                    <div class="preview-frame bg-gray-100 h-64 flex items-center justify-center relative overflow-hidden bg-[url('./version-a/photo/photo_2026-01-19_22-23-43.jpg')] bg-cover bg-center">
+                        <div class="absolute inset-0 bg-black/50 group-hover:bg-black/40 transition-colors"></div>
+                        <button class="relative bg-white text-black px-6 py-3 rounded-lg font-bold shadow-lg group-hover:scale-105 transition-transform">
+                            צפייה בעיצוב <i class="fas fa-arrow-left mr-2"></i>
+                        </button>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Option B: Modern / Gemini -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="bg-black text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">אופציה B</span>
+                    <i class="fas fa-bolt text-yellow-400"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 mb-2">Modern & Premium</h2>
+                <p class="text-gray-500 mb-6 h-12">עיצוב "כהה", מודרני עם אפקטי ניאון וזכוכית. משדר יוקרה ואנרגיה גבוהה.</p>
+                
+                <a href="./version-b/index.html" target="_blank" class="block group">
+                    <div class="preview-frame bg-gray-900 h-64 flex items-center justify-center relative overflow-hidden bg-[url('./version-b/photo/photo_2026-01-19_22-23-26.jpg')] bg-cover bg-center">
+                        <div class="absolute inset-0 bg-black/60 group-hover:bg-black/50 transition-colors"></div>
+                        <button class="relative bg-gradient-to-r from-red-600 to-red-500 text-white px-6 py-3 rounded-lg font-bold shadow-lg shadow-red-500/30 group-hover:scale-105 transition-transform border border-red-400">
+                            צפייה בעיצוב <i class="fas fa-arrow-left mr-2"></i>
+                        </button>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+
+        <div class="mt-16 text-center text-gray-400 text-sm">
+            <p>לחצו על כרטיסייה כדי לפתוח את העיצוב בחלון חדש</p>
+        </div>
+    </div>
+
+</body>
+</html>
